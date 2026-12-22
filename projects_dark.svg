@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="236" viewBox="0 0 780 236" role="img" aria-label="Lucas Fraga featured public repositories">
+  <style>
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: "Space Grotesk", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    @keyframes drawH { from { stroke-dashoffset: 780; } to { stroke-dashoffset: 0; } }
+    @keyframes drawV { from { stroke-dashoffset: 236; } to { stroke-dashoffset: 0; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes goldPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .line-h { stroke-dasharray: 780; stroke-dashoffset: 780; animation: drawH 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .line-v { stroke-dasharray: 236; stroke-dashoffset: 236; animation: drawV 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .d1 { animation-delay: 0.08s; }
+    .d2 { animation-delay: 0.16s; }
+    .fade { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .f1 { animation-delay: 0.12s; }
+    .f2 { animation-delay: 0.26s; }
+    .f3 { animation-delay: 0.38s; }
+    .f4 { animation-delay: 0.50s; }
+    .pulse { animation: goldPulse 3s ease-in-out infinite; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="779" height="235" rx="8" fill="#000000" fill-opacity="0.28" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Grid -->
+  <line x1="0" y1="52" x2="780" y2="52" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1" class="line-h"/>
+  <line x1="260" y1="52" x2="260" y2="236" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1" class="line-v d1"/>
+  <line x1="520" y1="52" x2="520" y2="236" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1" class="line-v d2"/>
+
+  <!-- Header -->
+  <g class="fade f1">
+    <rect x="24" y="21" width="10" height="10" rx="1.5" fill="#f5c518" class="pulse"/>
+    <text x="44" y="31" class="mono" font-size="13" letter-spacing="1.2" fill="#ffffff">FEATURED REPOS</text>
+    <text x="756" y="31" class="mono" font-size="12" letter-spacing="1.2" fill="#666666" text-anchor="end">PUBLIC // GITHUB.COM/L-FRAGA2811</text>
+  </g>
+
+  <g class="fade f2">
+    <text x="24" y="84" class="mono" font-size="13" letter-spacing="1" fill="#f5c518">01//</text>
+    <text x="236" y="84" class="mono" font-size="11.5" letter-spacing="1.2" fill="#f5c518" text-anchor="end">GO</text>
+    <text x="24" y="128" class="sans" font-size="26" font-weight="700" letter-spacing="-0.6" fill="#ffffff">back-sable</text>
+    <line x1="24" y1="146" x2="52" y2="146" stroke="#f5c518" stroke-width="2"/>
+    <text x="24" y="178" class="sans" font-size="14.5" fill="#a3a3a3">API REST em Go com Fiber,</text>
+    <text x="24" y="200" class="sans" font-size="14.5" fill="#a3a3a3">JWT, GORM e Postgres</text>
+    <text x="236" y="200" class="mono" font-size="15" fill="#f5c518" text-anchor="end">↗</text>
+  </g>
+
+  <g class="fade f3">
+    <text x="284" y="84" class="mono" font-size="13" letter-spacing="1" fill="#666666">02//</text>
+    <text x="496" y="84" class="mono" font-size="11.5" letter-spacing="1.2" fill="#f5c518" text-anchor="end">TYPESCRIPT</text>
+    <text x="284" y="128" class="sans" font-size="26" font-weight="700" letter-spacing="-0.6" fill="#ffffff">front-sable</text>
+    <line x1="284" y1="146" x2="312" y2="146" stroke="#f5c518" stroke-width="2"/>
+    <text x="284" y="178" class="sans" font-size="14.5" fill="#a3a3a3">Items Manager em Next.js,</text>
+    <text x="284" y="200" class="sans" font-size="14.5" fill="#a3a3a3">React e Supabase</text>
+    <text x="496" y="200" class="mono" font-size="15" fill="#f5c518" text-anchor="end">↗</text>
+  </g>
+
+  <g class="fade f4">
+    <text x="544" y="84" class="mono" font-size="13" letter-spacing="1" fill="#666666">03//</text>
+    <text x="756" y="84" class="mono" font-size="11.5" letter-spacing="1.2" fill="#f5c518" text-anchor="end">JAVASCRIPT</text>
+    <text x="544" y="128" class="sans" font-size="26" font-weight="700" letter-spacing="-0.6" fill="#ffffff">portfolio</text>
+    <line x1="544" y1="146" x2="572" y2="146" stroke="#f5c518" stroke-width="2"/>
+    <text x="544" y="178" class="sans" font-size="14.5" fill="#a3a3a3">Meu portfólio pessoal em</text>
+    <text x="544" y="200" class="sans" font-size="14.5" fill="#a3a3a3">React, Vite e Tailwind</text>
+    <text x="756" y="200" class="mono" font-size="15" fill="#f5c518" text-anchor="end">↗</text>
+  </g>
+</svg>
