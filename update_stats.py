@@ -1,109 +1,159 @@
 #!/usr/bin/env python3
-"""Atualiza os números do card Swiss Grid (dark_mode.svg / light_mode.svg).
+"""Lightweight GitHub GraphQL stats updater for Swiss Grid profile SVGs."""
 
-Leve e rápido: usa só a biblioteca padrão do Python e poucas chamadas GraphQL.
-Métricas: 01// contribuições (todos os anos), 02// contribuições do ano atual,
-03// pull requests, 04// repositórios e repositórios com contribuição.
-"""
 import datetime
 import json
 import os
 import re
+import sys
 import urllib.request
 
-API = "https://api.github.com/graphql"
-TOKEN = os.environ.get("ACCESS_TOKEN") or os.environ.get("GITHUB_TOKEN")
-USER_NAME = os.environ.get("USER_NAME") or os.environ.get("GITHUB_REPOSITORY_OWNER")
-SVGS = ["dark_mode.svg", "light_mode.svg"]
+GRAPHQL_URL = "https://api.github.com/graphql"
+SVG_FILES = ("dark_mode.svg", "light_mode.svg")
 
 
-def graphql(query, variables=None):
-    body = json.dumps({"query": query, "variables": variables or {}}).encode()
-    req = urllib.request.Request(API, data=body, method="POST", headers={
-        "Authorization": "bearer " + TOKEN,
-        "Content-Type": "application/json",
-        "User-Agent": "profile-stats",
-    })
+def gql(token: str, query: str, variables: dict | None = None) -> dict:
+    payload = json.dumps({"query": query, "variables": variables or {}}).encode("utf-8")
+    req = urllib.request.Request(
+        GRAPHQL_URL,
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": "profile-stats-updater",
+        },
+    )
     with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.loads(resp.read().decode())
-    if data.get("errors"):
-        raise SystemExit("GraphQL error: " + json.dumps(data["errors"]))
-    return data["data"]["user"]
+        data = json.loads(resp.read().decode("utf-8"))
+    if "errors" in data and not data.get("data"):
+        raise RuntimeError(f"GraphQL error: {data['errors']}")
+    return data["data"]
 
 
-def iso(dt):
-    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+def fetch_stats(token: str, user_name: str) -> dict:
+    # Prefer `viewer` when token belongs to user_name so private/org commits are included.
+    use_viewer = False
+    try:
+        v = gql(token, "{ viewer { login } }")["viewer"]
+        if v and v.get("login", "").lower() == user_name.lower():
+            use_viewer = True
+    except Exception:
+        use_viewer = False
 
+    if use_viewer:
+        meta = gql(
+            token,
+            """
+            {
+              viewer {
+                createdAt
+                pullRequests { totalCount }
+                repositories(ownerAffiliations: OWNER) { totalCount }
+                repositoriesContributedTo(includeUserRepositories: false) { totalCount }
+              }
+            }
+            """,
+        )["viewer"]
+    else:
+        meta = gql(
+            token,
+            """
+            query($login: String!) {
+              user(login: $login) {
+                createdAt
+                pullRequests { totalCount }
+                repositories(ownerAffiliations: OWNER) { totalCount }
+                repositoriesContributedTo(includeUserRepositories: false) { totalCount }
+              }
+            }
+            """,
+            {"login": user_name},
+        )["user"]
 
-def contributions(start, end):
-    """Soma o calendário de contribuições em janelas de até 1 ano (limite da API)."""
-    query = """
-    query($login: String!, $from: DateTime!, $to: DateTime!) {
-      user(login: $login) {
-        contributionsCollection(from: $from, to: $to) {
-          contributionCalendar { totalContributions }
+    start_year = int(meta["createdAt"][:4])
+    current_year = datetime.datetime.now(datetime.timezone.utc).year
+
+    total_commits = 0
+    year_commits = 0
+
+    for year in range(start_year, current_year + 1):
+        variables = {
+            "from": f"{year}-01-01T00:00:00Z",
+            "to": f"{year}-12-31T23:59:59Z",
         }
-      }
-    }"""
-    total = 0
-    while start < end:
-        chunk_end = min(start + datetime.timedelta(days=364), end)
-        user = graphql(query, {"login": USER_NAME, "from": iso(start), "to": iso(chunk_end)})
-        total += user["contributionsCollection"]["contributionCalendar"]["totalContributions"]
-        start = chunk_end + datetime.timedelta(seconds=1)
-    return total
+        if use_viewer:
+            cc = gql(
+                token,
+                """
+                query($from: DateTime!, $to: DateTime!) {
+                  viewer {
+                    contributionsCollection(from: $from, to: $to) {
+                      totalCommitContributions
+                      restrictedContributionsCount
+                    }
+                  }
+                }
+                """,
+                variables,
+            )["viewer"]["contributionsCollection"]
+        else:
+            variables["login"] = user_name
+            cc = gql(
+                token,
+                """
+                query($login: String!, $from: DateTime!, $to: DateTime!) {
+                  user(login: $login) {
+                    contributionsCollection(from: $from, to: $to) {
+                      totalCommitContributions
+                      restrictedContributionsCount
+                    }
+                  }
+                }
+                """,
+                variables,
+            )["user"]["contributionsCollection"]
 
+        count = int(cc["totalCommitContributions"]) + int(cc["restrictedContributionsCount"])
+        total_commits += count
+        if year == current_year:
+            year_commits = count
 
-def profile_counts():
-    query = """
-    query($login: String!) {
-      user(login: $login) {
-        createdAt
-        pullRequests { totalCount }
-        repositories(ownerAffiliations: OWNER) { totalCount }
-        repositoriesContributedTo(includeUserRepositories: false) { totalCount }
-      }
-    }"""
-    return graphql(query, {"login": USER_NAME})
-
-
-def set_text(svg, element_id, value):
-    pattern = re.compile(r'(<[^>]*\bid="' + re.escape(element_id) + r'"[^>]*>)[^<]*(</)')
-    return pattern.subn(lambda m: m.group(1) + value + m.group(2), svg)
-
-
-def main():
-    if not TOKEN or not USER_NAME:
-        raise SystemExit("Defina ACCESS_TOKEN e USER_NAME.")
-    info = profile_counts()
-    created = datetime.datetime.strptime(info["createdAt"], "%Y-%m-%dT%H:%M:%SZ")
-    now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
-    year = now.year
-
-    values = {
-        "commit_data": contributions(created, now),
-        "commit_data_1year": contributions(datetime.datetime(year, 1, 1), now),
-        "pr_data": info["pullRequests"]["totalCount"],
-        "repo_data": info["repositories"]["totalCount"],
-        "contrib_data": info["repositoriesContributedTo"]["totalCount"],
-        "commit_year": year,
-        "year_badge": year,
+    return {
+        "commit_data": f"{total_commits:,}",
+        "commit_data_1year": f"{year_commits:,}",
+        "pr_data": f"{int(meta['pullRequests']['totalCount']):,}",
+        "repo_data": f"{int(meta['repositories']['totalCount']):,}",
+        "contrib_data": f"{int(meta['repositoriesContributedTo']['totalCount']):,}",
+        "commit_year": str(current_year),
+        "year_badge": str(current_year),
     }
-    formatted = {k: (f"{v:,}" if isinstance(v, int) and k not in ("commit_year", "year_badge") else str(v))
-                 for k, v in values.items()}
 
-    for name in SVGS:
-        if not os.path.exists(name):
-            continue
-        with open(name, encoding="utf-8") as f:
-            svg = f.read()
-        for key, value in formatted.items():
-            svg, _ = set_text(svg, key, value)
-        with open(name, "w", encoding="utf-8") as f:
-            f.write(svg)
 
-    print("Stats atualizadas: " + ", ".join(f"{k}={v}" for k, v in formatted.items()))
+def update_svg(path: str, values: dict) -> None:
+    with open(path, "r", encoding="utf-8") as fh:
+        content = fh.read()
+    for elem_id, value in values.items():
+        pattern = re.compile(rf'(id="{re.escape(elem_id)}"[^>]*>)([^<]*)(</(?:text|tspan)>)')
+        content, count = pattern.subn(rf"\g<1>{value}\g<3>", content, count=1)
+        if count == 0:
+            raise RuntimeError(f"Element id={elem_id!r} not found in {path}")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(content)
+
+
+def main() -> int:
+    token = os.environ.get("ACCESS_TOKEN", "").strip()
+    user_name = os.environ.get("USER_NAME", "l-fraga2811").strip()
+    if not token:
+        print("ACCESS_TOKEN is required", file=sys.stderr)
+        return 1
+
+    stats = fetch_stats(token, user_name)
+    for svg in SVG_FILES:
+        update_svg(svg, stats)
+    print("Updated SVGs:", json.dumps(stats))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
