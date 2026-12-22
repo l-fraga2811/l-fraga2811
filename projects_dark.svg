@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="236" viewBox="0 0 780 236" role="img" aria-label="Lucas Fraga featured public repositories">
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="236" viewBox="0 0 780 236" role="img" aria-label="Lucas Fraga featured repositories">
   <style>
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .sans { font-family: "Space Grotesk", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
@@ -30,32 +30,32 @@
   <g class="fade f1">
     <rect x="24" y="21" width="10" height="10" rx="1.5" fill="#f5c518" class="pulse"/>
     <text x="44" y="31" class="mono" font-size="13" letter-spacing="1.2" fill="#ffffff">FEATURED REPOS</text>
-    <text x="756" y="31" class="mono" font-size="12" letter-spacing="1.2" fill="#666666" text-anchor="end">PUBLIC // GITHUB.COM/L-FRAGA2811</text>
+    <text x="756" y="31" class="mono" font-size="12" letter-spacing="1.2" fill="#666666" text-anchor="end">SELECTED // GITHUB.COM/L-FRAGA2811</text>
   </g>
 
   <g class="fade f2">
     <text x="24" y="84" class="mono" font-size="13" letter-spacing="1" fill="#f5c518">01//</text>
-    <text x="236" y="84" class="mono" font-size="11.5" letter-spacing="1.2" fill="#f5c518" text-anchor="end">GO</text>
-    <text x="24" y="128" class="sans" font-size="26" font-weight="700" letter-spacing="-0.6" fill="#ffffff">back-sable</text>
+    <text x="236" y="84" class="mono" font-size="11.5" letter-spacing="1.2" fill="#f5c518" text-anchor="end">PRIVATE · TS</text>
+    <text x="24" y="128" class="sans" font-size="22" font-weight="700" letter-spacing="-0.5" fill="#ffffff">backend-multimkt</text>
     <line x1="24" y1="146" x2="52" y2="146" stroke="#f5c518" stroke-width="2"/>
-    <text x="24" y="178" class="sans" font-size="14.5" fill="#a3a3a3">API REST em Go com Fiber,</text>
-    <text x="24" y="200" class="sans" font-size="14.5" fill="#a3a3a3">JWT, GORM e Postgres</text>
+    <text x="24" y="178" class="sans" font-size="14.5" fill="#a3a3a3">API NestJS do MultiMkt</text>
+    <text x="24" y="200" class="sans" font-size="14.5" fill="#a3a3a3">CS2 Skins · Prisma · BullMQ</text>
     <text x="236" y="200" class="mono" font-size="15" fill="#f5c518" text-anchor="end">↗</text>
   </g>
 
   <g class="fade f3">
     <text x="284" y="84" class="mono" font-size="13" letter-spacing="1" fill="#666666">02//</text>
-    <text x="496" y="84" class="mono" font-size="11.5" letter-spacing="1.2" fill="#f5c518" text-anchor="end">TYPESCRIPT</text>
-    <text x="284" y="128" class="sans" font-size="26" font-weight="700" letter-spacing="-0.6" fill="#ffffff">front-sable</text>
+    <text x="496" y="84" class="mono" font-size="11.5" letter-spacing="1.2" fill="#f5c518" text-anchor="end">PRIVATE · TS</text>
+    <text x="284" y="128" class="sans" font-size="22" font-weight="700" letter-spacing="-0.5" fill="#ffffff">frontend-multimkt</text>
     <line x1="284" y1="146" x2="312" y2="146" stroke="#f5c518" stroke-width="2"/>
-    <text x="284" y="178" class="sans" font-size="14.5" fill="#a3a3a3">Items Manager em Next.js,</text>
-    <text x="284" y="200" class="sans" font-size="14.5" fill="#a3a3a3">React e Supabase</text>
+    <text x="284" y="178" class="sans" font-size="14.5" fill="#a3a3a3">Web App MultiMkt (CS2)</text>
+    <text x="284" y="200" class="sans" font-size="14.5" fill="#a3a3a3">Next.js · React · Stripe</text>
     <text x="496" y="200" class="mono" font-size="15" fill="#f5c518" text-anchor="end">↗</text>
   </g>
 
   <g class="fade f4">
     <text x="544" y="84" class="mono" font-size="13" letter-spacing="1" fill="#666666">03//</text>
-    <text x="756" y="84" class="mono" font-size="11.5" letter-spacing="1.2" fill="#f5c518" text-anchor="end">JAVASCRIPT</text>
+    <text x="756" y="84" class="mono" font-size="11.5" letter-spacing="1.2" fill="#f5c518" text-anchor="end">PUBLIC · JS</text>
     <text x="544" y="128" class="sans" font-size="26" font-weight="700" letter-spacing="-0.6" fill="#ffffff">portfolio</text>
     <line x1="544" y1="146" x2="572" y2="146" stroke="#f5c518" stroke-width="2"/>
     <text x="544" y="178" class="sans" font-size="14.5" fill="#a3a3a3">Meu portfólio pessoal em</text>
