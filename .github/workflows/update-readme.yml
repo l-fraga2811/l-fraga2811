@@ -2,7 +2,7 @@ name: Generate GitHub Stats SVGs
 
 on:
   schedule:
-    - cron: "0 12 * * 1" # Uma vez por semana: segunda-feira 12:00 UTC (09:00 BRT)
+    - cron: "0 12 * * *" # Todo dia às 12:00 UTC (09:00 BRT)
   workflow_dispatch: # Permite execução manual
 
 jobs:
