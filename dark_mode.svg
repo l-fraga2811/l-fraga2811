@@ -64,27 +64,27 @@
 
     <text x="28" y="232" class="sans" font-size="15.5" fill="#a3a3a3">Full-Stack · APIs</text>
     <text x="28" y="256" class="sans" font-size="15.5" fill="#a3a3a3">Cloud · Architecture</text>
-    <text x="28" y="282" class="mono" font-size="13" fill="#666666">PR, BR // <tspan id="year_badge">2026</tspan></text>
+    <text x="28" y="282" class="mono" font-size="13" fill="#666666">PR, BR // <tspan id="year_badge">2027</tspan></text>
   </g>
 
   <!-- Cell 01//: Total Commits -->
   <g class="fade f2">
     <text x="338" y="38" class="mono" font-size="13" letter-spacing="1" fill="#666666">01//</text>
-    <text id="commit_data" x="338" y="98" class="sans" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#ffffff">6,487</text>
+    <text id="commit_data" x="338" y="98" class="sans" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#ffffff">6,502</text>
     <text x="338" y="128" class="sans" font-size="15" fill="#a3a3a3">Total Commits</text>
   </g>
 
   <!-- Cell 02//: Current Year Commits -->
   <g class="fade f3">
     <text x="572" y="38" class="mono" font-size="13" letter-spacing="1" fill="#f5c518">02//</text>
-    <text id="commit_data_1year" x="572" y="98" class="sans" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#f5c518">5,028</text>
-    <text x="572" y="128" class="sans" font-size="15" fill="#a3a3a3">Commits in <tspan id="commit_year">2026</tspan></text>
+    <text id="commit_data_1year" x="572" y="98" class="sans" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#f5c518">1</text>
+    <text x="572" y="128" class="sans" font-size="15" fill="#a3a3a3">Commits in <tspan id="commit_year">2027</tspan></text>
   </g>
 
   <!-- Cell 03//: Pull Requests -->
   <g class="fade f3">
     <text x="338" y="190" class="mono" font-size="13" letter-spacing="1" fill="#666666">03//</text>
-    <text id="pr_data" x="338" y="250" class="sans" font-size="35" font-weight="700" letter-spacing="-1" fill="#ffffff">1,317</text>
+    <text id="pr_data" x="338" y="250" class="sans" font-size="35" font-weight="700" letter-spacing="-1" fill="#ffffff">1,319</text>
     <text x="338" y="280" class="sans" font-size="15" fill="#a3a3a3">Pull Requests</text>
   </g>
 
